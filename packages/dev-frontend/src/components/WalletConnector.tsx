@@ -4,6 +4,7 @@ import { AbstractConnector } from "@web3-react/abstract-connector";
 import { Button, Text, Flex, Link, Box } from "theme-ui";
 
 import { injectedConnector } from "../connectors/injectedConnector";
+import { setAutoConnectDisabled } from "../connectors/autoConnect";
 import { useAuthorizedConnection } from "../hooks/useAuthorizedConnection";
 
 import { RetryDialog } from "./RetryDialog";
@@ -120,6 +121,7 @@ export const WalletConnector: React.FC<WalletConnectorProps> = ({ children, load
       <Flex sx={{ height: "100vh", justifyContent: "center", alignItems: "center" }}>
         <Button
           onClick={() => {
+            setAutoConnectDisabled(false);
             dispatch({ type: "startActivating", connector: injectedConnector });
             activate(injectedConnector);
           }}

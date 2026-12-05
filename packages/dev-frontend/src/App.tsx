@@ -5,6 +5,7 @@ import { Flex, Heading, ThemeProvider, Paragraph, Link } from "theme-ui";
 import { BatchedWebSocketAugmentedWeb3Provider } from "@liquity/providers";
 import { LiquityProvider } from "./hooks/LiquityContext";
 import { WalletConnector } from "./components/WalletConnector";
+import { UnsupportedNetwork } from "./components/UnsupportedNetwork";
 import { TransactionProvider } from "./components/Transaction";
 import { Icon } from "./components/Icon";
 import { getConfig } from "./config";
@@ -72,23 +73,7 @@ const UnsupportedMainnetFallback: React.FC = () => (
 );
 
 const App = () => {
-  const unsupportedNetworkFallback = (chainId: number) => (
-    <Flex
-      sx={{
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        height: "100vh",
-        textAlign: "center"
-      }}
-    >
-      <Heading sx={{ mb: 3 }}>
-        <Icon name="exclamation-triangle" /> Liquity is not yet deployed to{" "}
-        {chainId === 1 ? "mainnet" : "this network"}.
-      </Heading>
-      Please switch to Ropsten, Rinkeby, Kovan, Görli or Kiln.
-    </Flex>
-  );
+  const unsupportedNetworkFallback = (chainId: number) => <UnsupportedNetwork chainId={chainId} />;
 
   return (
     <EthersWeb3ReactProvider>
