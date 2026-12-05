@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useWeb3React } from "@web3-react/core";
 
 import { injectedConnector } from "../connectors/injectedConnector";
+import { isAutoConnectDisabled } from "../connectors/autoConnect";
 
 /**
  * React hook that tries to activate the InjectedConnector if the app's already authorized in the
@@ -21,7 +22,7 @@ export function useAuthorizedConnection(): boolean {
   useEffect(() => {
     const tryToActivateIfAuthorized = async () => {
       try {
-        if (await injectedConnector.isAuthorized()) {
+        if (!isAutoConnectDisabled() && (await injectedConnector.isAuthorized())) {
           await activate(injectedConnector, undefined, true);
         } else {
           throw new Error("Unauthorized");

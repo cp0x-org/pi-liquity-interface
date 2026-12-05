@@ -1,0 +1,15 @@
+.git
+.idea
+.vscode
+**/node_modules
+**/.env
+packages/*/dist
+packages/*/temp
+packages/dev-frontend/build
+packages/dev-frontend/config.json
+packages/dev-frontend/public/config.json
+packages/contracts/artifacts
+packages/contracts/cache
+docs
+papers
+images
